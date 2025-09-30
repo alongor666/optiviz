@@ -1,8 +1,16 @@
 {
-  "name": "premium-planning-dashboard",
-  "version": "0.1.0",
-  "private": true,
+  "name": "optiviz",
+  "version": "1.0.0",
+  "description": "车险保费结构分析可视化平台 - 基于ECharts的交互式数据分析工具",
+  "private": false,
   "type": "module",
+  "keywords": ["visualization", "echarts", "insurance", "data-analysis", "dashboard"],
+  "author": "OptiViz Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/optiviz.git"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
