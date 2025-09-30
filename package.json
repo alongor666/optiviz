@@ -9,7 +9,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/optiviz.git"
+    "url": "https://github.com/alongor666/optiviz.git"
   },
   "scripts": {
     "dev": "vite",
