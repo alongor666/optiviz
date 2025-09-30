@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>车险能源类型结构分析</title>
+  </head>
+  <body>
+    <!-- 顶部导航 -->
+    <header class="header">
+      <div class="header-content">
+        <h1 class="page-title">车险能源类型结构分析</h1>
+        <nav class="nav-links">
+          <a class="nav-link" href="#section1">整体结构对比</a>
+          <a class="nav-link" href="#section2">规模与渗透矩阵</a>
+          <a class="nav-link" href="#section3">新能源聚焦</a>
+          <a class="nav-link" href="#section4">战略分析辅助</a>
+          <a class="nav-link" onclick="openDataManager()">数据管理</a>
+        </nav>
+        <div class="global-filter">
+          <div class="filter-group">
+            <span class="filter-label">车型筛选:</span>
+            <button class="filter-btn" data-type="vehicle" data-value="家自车">
+              家自车
+            </button>
+            <button class="filter-btn" data-type="vehicle" data-value=">9吨货">
+              >9吨货
+            </button>
+            <button class="filter-btn" data-type="vehicle" data-value="摩托车">
+              摩托车
+            </button>
+            <button class="filter-btn" data-type="vehicle" data-value="2-9吨货">
+              2-9吨货
+            </button>
+            <button
+              class="filter-btn"
+              data-type="vehicle"
+              data-value="&lt;2吨货"
+            >
+              &lt;2吨货
+            </button>
+            <button class="filter-btn" data-type="vehicle" data-value="网约车">
+              网约车
+            </button>
+            <button class="filter-btn" data-type="vehicle" data-value="出租车">
+              出租车
+            </button>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">能源类型:</span>
+            <button class="filter-btn" data-type="energy" data-value="燃油">
+              燃油
+            </button>
+            <button class="filter-btn" data-type="energy" data-value="新能源">
+              新能源
+            </button>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">机构筛选:</span>
+            <button class="filter-btn" data-type="agency" data-value="分公司合计">
+              分公司合计
+            </button>
+            <button class="filter-btn" data-type="agency" data-value="天府">天府</button>
+            <button class="filter-btn" data-type="agency" data-value="高新">高新</button>
+            <button class="filter-btn" data-type="agency" data-value="新都">新都</button>
+            <button class="filter-btn" data-type="agency" data-value="武侯">武侯</button>
+            <button class="filter-btn" data-type="agency" data-value="青羊">青羊</button>
+            <button class="filter-btn" data-type="agency" data-value="自贡">自贡</button>
+            <button class="filter-btn" data-type="agency" data-value="乐山">乐山</button>
+            <button class="filter-btn" data-type="agency" data-value="宜宾">宜宾</button>
+            <button class="filter-btn" data-type="agency" data-value="泸州">泸州</button>
+            <button class="filter-btn" data-type="agency" data-value="资阳">资阳</button>
+            <button class="filter-btn" data-type="agency" data-value="德阳">德阳</button>
+            <button class="filter-btn" data-type="agency" data-value="达州">达州</button>
+          </div>
+          <button class="reset-btn" onclick="resetFilters()">重置筛选</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="container">
+      <!-- 模块一：整体结构对比 -->
+      <section id="section1" class="section">
+        <div class="section-header">
+          <h2 class="section-title">整体结构对比</h2>
+          <p class="section-subtitle">
+            洞察各车型总保费规模及新能源渗透分布，识别战略重点
+          </p>
+        </div>
+        <div class="chart-grid">
+          <!-- 图一：堆叠柱状图 -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3 class="chart-title">车型保费构成</h3>
+                <p class="chart-desc">堆叠展示燃油与新能源保费,柱顶标注合计</p>
+              </div>
+              <div class="chart-actions">
+                <button class="action-btn" onclick="downloadChart('chart1')">
+                  下载图片
+                </button>
+              </div>
+            </div>
+            <div id="chart1" class="chart-container"></div>
+          </div>
+
+          <!-- 图：新能源占比 -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3 class="chart-title">新能源占比分布</h3>
+                <p class="chart-desc">按新能源占比从高到低展示各车型渗透情况</p>
+              </div>
+              <div class="chart-actions">
+                <button class="action-btn" onclick="downloadChart('chart4')">
+                  下载图片
+                </button>
+              </div>
+            </div>
+            <div id="chart4" class="chart-container"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 模块二：规模与渗透矩阵 -->
+      <section id="section2" class="section">
+        <div class="section-header">
+          <h2 class="section-title">规模与渗透矩阵</h2>
+          <p class="section-subtitle">
+            结合规模与新能源渗透率的矩阵，识别关键车型与结构机会
+          </p>
+        </div>
+        <div class="chart-card" style="margin-top: 0">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <h3 class="chart-title">规模与渗透矩阵</h3>
+              <p class="chart-desc">方块面积代表规模，颜色深浅代表新能源占比</p>
+            </div>
+            <div class="chart-actions">
+              <button class="action-btn" onclick="downloadChart('chart2')">
+                下载图片
+              </button>
+            </div>
+          </div>
+          <div id="chart2" class="chart-container" style="height: 600px"></div>
+        </div>
+      </section>
+
+      <!-- 模块三：新能源聚焦 -->
+      <section id="section3" class="section">
+        <div class="section-header">
+          <h2 class="section-title">新能源聚焦</h2>
+          <p class="section-subtitle">深入解析新能源保费的车型分布与能源结构层级</p>
+        </div>
+        <div class="chart-grid">
+          <!-- 图五：环形饼图 -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3 class="chart-title">新能源保费车型分布</h3>
+                <p class="chart-desc">仅展示新能源保费在各车型间的比例构成</p>
+              </div>
+              <div class="chart-actions">
+                <button class="action-btn" onclick="downloadChart('chart5')">
+                  下载图片
+                </button>
+              </div>
+            </div>
+            <div id="chart5" class="chart-container"></div>
+          </div>
+
+          <!-- 图六：能源类型层级图 -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3 class="chart-title">能源类型层级图</h3>
+                <p class="chart-desc">分层展示能源类型与车型贡献占比，定位增长来源</p>
+              </div>
+              <div class="chart-actions">
+                <button class="action-btn" onclick="downloadChart('chart6')">
+                  下载图片
+                </button>
+              </div>
+            </div>
+            <div id="chart6" class="chart-container"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 模块四：战略分析辅助 -->
+      <section id="section4" class="section">
+        <div class="section-header">
+          <h2 class="section-title">战略分析辅助</h2>
+          <p class="section-subtitle">
+            通过瀑布图与双轴图讲述保费结构变化故事,辅助决策
+          </p>
+        </div>
+        <div class="chart-grid">
+          <!-- 图七：瀑布图 -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3 class="chart-title">保费构成瀑布分析</h3>
+                <p class="chart-desc">从合计出发,逐项拆解燃油与新能源贡献</p>
+              </div>
+              <div class="chart-actions">
+                <button class="action-btn" onclick="downloadChart('chart7')">
+                  下载图片
+                </button>
+              </div>
+            </div>
+            <div id="chart7" class="chart-container"></div>
+          </div>
+
+          <!-- 图八：双轴图 -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3 class="chart-title">新能源规模与渗透率</h3>
+                <p class="chart-desc">
+                  左轴显示新能源保费规模,右轴显示占比,双重视角
+                </p>
+              </div>
+              <div class="chart-actions">
+                <button class="action-btn" onclick="downloadChart('chart8')">
+                  下载图片
+                </button>
+              </div>
+            </div>
+            <div id="chart8" class="chart-container"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部注记 -->
+    <footer class="footer">
+      <div class="footer-content">
+        <h3 class="footer-title">口径与注记</h3>
+        <p class="footer-text">· 数据来源: 2026年车险保费规划预测数据</p>
+        <p class="footer-text">
+          · 数据单位: 所有保费数据单位为万元,百分比保留一位小数
+        </p>
+        <p class="footer-text">
+          · 车型分类:
+          包含家自车、&gt;9吨货、摩托车、2-9吨货、&lt;2吨货、网约车、出租车共7类
+        </p>
+        <p class="footer-text">
+          · 能源类型: 区分燃油与新能源两大类,新能源占比=新能源保费/总保费
+        </p>
+        <p class="footer-text">
+          · 数据计算: 总额=燃油+新能源,所有派生指标均基于原始数据自动计算
+        </p>
+        <p class="footer-text">
+          · 制作说明: 采用苹果发布会风格可视化设计,深色主题,极简交互,响应式布局
+        </p>
+      </div>
+    </footer>
+
+    <!-- 数据管理模态框 -->
+    <div id="dataManagerModal" class="data-manager-modal">
+      <div class="data-manager-content">
+        <div class="data-manager-header">
+          <h2 class="data-manager-title">数据管理</h2>
+          <button class="close-btn" onclick="closeDataManager()">
+            &times;
+          </button>
+        </div>
+
+        <div class="data-manager-tabs">
+          <button class="tab-btn active" onclick="switchTab(event, 'add')">
+            新增数据
+          </button>
+          <button class="tab-btn" onclick="switchTab(event, 'edit')">
+            编辑数据
+          </button>
+          <button class="tab-btn" onclick="switchTab(event, 'export')">
+            数据导出
+          </button>
+        </div>
+
+        <!-- 新增数据标签页 -->
+        <div id="addTab" class="tab-content active">
+          <form id="addDataForm" class="data-form">
+            <div class="form-group">
+              <label class="form-label">车型名称</label>
+              <input
+                type="text"
+                id="addVehicle"
+                class="form-input"
+                placeholder="请输入车型名称"
+                required
+              />
+              <div id="addVehicleError" class="error-message"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">所属机构</label>
+              <select id="addAgency" class="form-select" required>
+                <option value="分公司" selected>分公司</option>
+                <option value="天府">天府</option>
+                <option value="高新">高新</option>
+                <option value="新都">新都</option>
+                <option value="武侯">武侯</option>
+                <option value="青羊">青羊</option>
+                <option value="自贡">自贡</option>
+                <option value="乐山">乐山</option>
+                <option value="宜宾">宜宾</option>
+                <option value="泸州">泸州</option>
+                <option value="资阳">资阳</option>
+                <option value="德阳">德阳</option>
+                <option value="达州">达州</option>
+              </select>
+              <div id="addAgencyError" class="error-message"></div>
+            </div>
+
+            <!-- 能源类型保费录入 -->
+            <div class="form-group">
+              <label class="form-label">燃油保费（万元）</label>
+              <input
+                type="number"
+                id="addFuel"
+                class="form-input"
+                placeholder="0"
+                min="0"
+                step="100"
+                required
+                oninput="updateAddSummary()"
+              />
+              <div id="addFuelError" class="error-message"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">新能源保费（万元）</label>
+              <input
+                type="number"
+                id="addNewEnergy"
+                class="form-input"
+                placeholder="0"
+                min="0"
+                step="100"
+                required
+                oninput="updateAddSummary()"
+              />
+              <div id="addNewEnergyError" class="error-message"></div>
+              <div class="input-note">
+                系统将自动计算总保费及能源占比。
+              </div>
+            </div>
+
+            <input type="hidden" id="addTotal" value="0" />
+            <div id="addTotalError" class="error-message"></div>
+
+            <div class="summary-card">
+              <div class="summary-header">
+                <span class="summary-title">本次录入总保费</span>
+                <span class="summary-value"
+                  ><span id="addTotalDisplay">0</span><small>万元</small></span
+                >
+              </div>
+              <div class="ratio-pill-group">
+                <div class="ratio-pill">
+                  <span>燃油占比</span>
+                  <strong id="addFuelRatio">0%</strong>
+                </div>
+                <div class="ratio-pill energy">
+                  <span>新能源占比</span>
+                  <strong id="addNewEnergyRatio">0%</strong>
+                </div>
+              </div>
+              <div class="summary-hint">
+                提示：比率会实时同步到可视化图表，确保分析口径一致。
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <div class="form-actions">
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  onclick="resetAddForm()"
+                >
+                  重置
+                </button>
+                <button type="submit" class="btn-primary">添加数据</button>
+              </div>
+              <div id="addFormMessage" class="success-message"></div>
+            </div>
+          </form>
+        </div>
+
+        <!-- 编辑数据标签页 -->
+        <div id="editTab" class="tab-content">
+          <div id="dataSummaryCard" class="summary-card" style="margin-bottom: 20px"></div>
+          <div class="data-list">
+            <div class="data-list-header">
+              <div>车型名称</div>
+              <div>所属机构</div>
+              <div>总保费</div>
+              <div>燃油</div>
+              <div>新能源</div>
+              <div>操作</div>
+            </div>
+            <div id="dataListContainer">
+              <!-- 数据列表将通过JavaScript动态生成 -->
+            </div>
+          </div>
+
+          <!-- 编辑表单（隐藏） -->
+          <form
+            id="editDataForm"
+            class="data-form"
+            style="display: none; margin-top: 30px"
+          >
+            <input type="hidden" id="editIndex" />
+            <div class="form-group">
+              <label class="form-label">车型名称</label>
+              <input type="text" id="editVehicle" class="form-input" required />
+              <div id="editVehicleError" class="error-message"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">所属机构</label>
+              <select id="editAgency" class="form-select" required>
+                <option value="分公司" selected>分公司</option>
+                <option value="天府">天府</option>
+                <option value="高新">高新</option>
+                <option value="新都">新都</option>
+                <option value="武侯">武侯</option>
+                <option value="青羊">青羊</option>
+                <option value="自贡">自贡</option>
+                <option value="乐山">乐山</option>
+                <option value="宜宾">宜宾</option>
+                <option value="泸州">泸州</option>
+                <option value="资阳">资阳</option>
+                <option value="德阳">德阳</option>
+                <option value="达州">达州</option>
+              </select>
+              <div id="editAgencyError" class="error-message"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">总保费（万元）</label>
+              <input
+                type="number"
+                id="editTotal"
+                class="form-input read-only-input"
+                min="0"
+                step="100"
+                readonly
+              />
+              <div id="editTotalError" class="error-message"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">燃油保费（万元）</label>
+              <input
+                type="number"
+                id="editFuel"
+                class="form-input"
+                min="0"
+                step="100"
+                required
+                oninput="updateEditSummary()"
+              />
+              <div id="editFuelError" class="error-message"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">新能源保费（万元）</label>
+              <input
+                type="number"
+                id="editNewEnergy"
+                class="form-input"
+                min="0"
+                step="100"
+                required
+                oninput="updateEditSummary()"
+              />
+              <div id="editNewEnergyError" class="error-message"></div>
+            </div>
+            <div class="summary-card" style="margin-top: 10px">
+              <div class="summary-header">
+                <span class="summary-title">当前记录总保费</span>
+                <span class="summary-value"
+                  ><span id="editTotalDisplay">0</span><small>万元</small></span
+                >
+              </div>
+              <div class="ratio-pill-group">
+                <div class="ratio-pill">
+                  <span>燃油占比</span>
+                  <strong id="editFuelRatio">0%</strong>
+                </div>
+                <div class="ratio-pill energy">
+                  <span>新能源占比</span>
+                  <strong id="editNewEnergyRatio">0%</strong>
+                </div>
+              </div>
+            </div>
+            <div class="form-group full-width">
+              <div class="form-actions">
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  onclick="cancelEdit()"
+                >
+                  取消
+                </button>
+                <button type="submit" class="btn-primary">保存修改</button>
+              </div>
+              <div id="editFormMessage" class="success-message"></div>
+            </div>
+          </form>
+        </div>
+
+        <!-- 数据导出标签页 -->
+        <div id="exportTab" class="tab-content">
+          <div class="export-section">
+            <h3 style="margin-bottom: 20px; color: #1f2937">数据导出与备份</h3>
+
+            <div class="export-options">
+              <div class="export-option">
+                <h4>导出为JSON文件</h4>
+                <p>将当前所有数据导出为JSON格式文件，便于备份和数据迁移。</p>
+                <button class="btn-primary" onclick="exportToJSON()">
+                  导出JSON
+                </button>
+              </div>
+
+              <div class="export-option">
+                <h4>导出为CSV文件</h4>
+                <p>将数据导出为CSV格式，便于在Excel等表格软件中查看和编辑。</p>
+                <button class="btn-primary" onclick="exportToCSV()">
+                  导出CSV
+                </button>
+              </div>
+
+              <div class="export-option">
+                <h4>导入数据</h4>
+                <p>从JSON文件导入数据，支持批量数据更新。</p>
+                <p class="template-note">
+                  模板字段：<strong>vehicle</strong>（车型名称）、<strong>total</strong>（总保费）、<strong>fuel</strong>（燃油保费）、<strong>newEnergy</strong>（新能源保费）、<strong>agency</strong>（所属三级机构）。
+                </p>
+                <div
+                  style="display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0"
+                >
+                  <button class="btn-secondary" onclick="downloadCsvTemplate()">
+                    下载CSV模板
+                  </button>
+                  <button class="btn-secondary" onclick="downloadImportTemplate()">
+                    下载JSON模板
+                  </button>
+                  <input
+                    type="file"
+                    id="importFile"
+                    accept=".json,.csv,.xls,.xlsx"
+                    style="display: none"
+                    onchange="importFromJSON(event)"
+                  />
+                  <button
+                    class="btn-primary"
+                    onclick="document.getElementById('importFile').click()"
+                  >
+                    选择文件导入
+                  </button>
+                </div>
+                <div
+                  id="importMessage"
+                  class="success-message"
+                  style="margin-top: 10px"
+                ></div>
+              </div>
+
+              <div class="export-option">
+                <h4>本地存储管理</h4>
+                <p>管理浏览器本地存储的数据，支持保存和恢复。</p>
+                <div style="display: flex; gap: 10px; margin-top: 10px">
+                  <button class="btn-primary" onclick="saveToLocalStorage()">
+                    保存到本地
+                  </button>
+                  <button
+                    class="btn-secondary"
+                    onclick="loadFromLocalStorage()"
+                  >
+                    从本地恢复
+                  </button>
+                  <button class="btn-delete" onclick="clearLocalStorage()">
+                    清除本地数据
+                  </button>
+                </div>
+                <div
+                  id="storageMessage"
+                  class="success-message"
+                  style="margin-top: 10px"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
